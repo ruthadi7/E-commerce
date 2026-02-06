@@ -17,9 +17,9 @@ export default function ProductDetails() {
     <div>
       <h1 style={{textAlign:"center"}}>Product Description </h1>
       <h2>{product.name}</h2>
-      <img id="jk" src={product.image} alt={product.name} />
+      <img id="imgg" src={product.image} alt={product.name} />
       <h3><strong>Price:</strong> ${product.price}</h3>
-      <p id="mm"><strong>Description:</strong> {product.description}</p>
+      <p id="para"><strong>Description:</strong> {product.description}</p>
       <button onClick={() => dispatch({ type: "ADD", product })}>
         Add to Cart
       </button>

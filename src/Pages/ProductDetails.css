@@ -20,7 +20,7 @@
 .product-details p {
   margin: 0.5rem 0;
 }
-#jk{
+#imgg{
   border: 3px solid rgb(49, 46, 46);
   width: 350px;        
   height: 350px;      
@@ -30,7 +30,7 @@
   display: inline; 
   float: right;
 }
-#mm{
+#para{
     font-size: large;
 
 }

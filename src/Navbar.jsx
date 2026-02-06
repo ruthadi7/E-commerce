@@ -20,7 +20,7 @@ export default function Navbar() {
           Home
         </NavLink>
 
-        {/* ✅ Products Dropdown */}
+        
         <div className="dropdown">
           <span className={`dropdown-label ${isProductsActive ? "active" : ""}`}>
             Products ▾

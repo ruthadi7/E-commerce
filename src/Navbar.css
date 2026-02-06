@@ -15,7 +15,7 @@
 
 body {
   margin: 0;
-  padding-top: 70px; /* prevent content hiding behind navbar */
+  padding-top: 70px; 
 }
 
 .navbar h2 {
@@ -34,10 +34,9 @@ body {
 }
 
 .nav-links a.active {
-  color: #ffcc00; /* highlight active page */
+  color: #ffcc00; 
 }
 
-/* ✅ Products label styling */
 .dropdown-label {
   cursor: pointer;
   color: white;
@@ -47,10 +46,9 @@ body {
 }
 
 .dropdown-label:hover {
-  color: #ffcc00; /* hover color */
+  color: #ffcc00; 
 }
 
-/* ✅ Keep Products highlighted when inside a products page */
 .dropdown-label.active {
   color: #ffcc00;
 }
@@ -76,7 +74,7 @@ body {
 }
 
 .dropdown:hover .dropdown-menu {
-  display: block; /* show menu on hover */
+  display: block; 
 }
 
 .dropdown-menu a {
@@ -90,13 +88,14 @@ body {
   background: #f0f0f0;
   color: #ffcc00;
 }
+
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.5rem; /* space between logo and text */
+  gap: 0.5rem; 
 }
 
 .logo img {
-  height: 40px;   /* adjust size */
-  width:auto;    /* keep proportions */
+  height: 40px;   
+  width:auto;    
 }

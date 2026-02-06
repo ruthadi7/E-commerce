@@ -16,13 +16,13 @@
 }
 
 .product-card img {
-  width: 200px;        /* ✅ fixed width */
-  height: 200px;       /* ✅ fixed height */
-  object-fit: cover;   /* ✅ crops image to fit frame */
+  width: 200px;       
+  height: 200px;       
+  object-fit: cover;   
   border: 1px solid #000;
     border-radius: 50px;
   display: block;
-  margin: 0 auto;      /* ✅ centers image inside card */
+  margin: 0 auto;      
 }
 
 .product-card h3 {
@@ -36,24 +36,24 @@
 
 
 .scroll-text {
-  width: 100%;              /* full width container */
-  overflow: hidden;          /* hide overflow */
-  white-space: nowrap;       /* keep text in one line */
+  width: 100%;              
+  overflow: hidden;         
+  white-space: nowrap;       
   box-sizing: border-box;
 }
 
 .scroll-text {
   display: inline-block;
-  padding-right: 100%;       /* push text off screen */
+  padding-right: 100%;       
   animation: scroll 10s linear infinite;
 }
 
 @keyframes scroll {
-  0%   { transform: translateX(100%); }  /* start off left */
-  100% { transform: translateX(-100%); }   /* move to right */
+  0%   { transform: translateX(100%); }  
+  100% { transform: translateX(-100%); }   
 }
 .product-card button:hover {
-  background-color: #3a4d42;   /* darker shade on hover */
-  transform: scale(1.05);      /* slightly enlarge */
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* subtle glow */
+  background-color: #3a4d42;   
+  transform: scale(1.05);      
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
 }
