@@ -1,0 +1,51 @@
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import "./Home.css";
+
+const products = [
+  { id: 1, name: "Laptop", price: 20000, image: "https://s.alicdn.com/@sc04/kf/Hd8cfeb02a3df43139cebff6aa9b6d4c3L/2025-Brand-New-Factory-Wholesale-N5095-Laptop-Personal-Home-Brand-New-16-512gb-Cheapest-Laptop-For-Students-Office.jpg_300x300.jpg", description: <p>This laptop combines speed and portability with a powerful Intel i7 processor, 16GB RAM, and 512GB SSD storage. The 15.6 Full HD display delivers sharp visuals, while the durable design ensures reliability. Manufactured by TechPro Inc., released in January 2025.</p>, category:"Electronic" },
+  { id: 2, name: "Phone", price: 15000, image: "https://visible.scene7.com/is/image/visible/1022_BLOG_POST_FEATURED_IMAGES_640x400-10---FNL?$WebP$", description: <p>Stay connected in style with this sleek smartphone designed for performance and convenience. Featuring a 6.5 Full HD+ display, 128GB storage, and 8GB RAM, it delivers smooth multitasking and vibrant visuals. Powered by an Octa‑core processor and a long‑lasting battery, it’s perfect for streaming, gaming, and everyday use. The 48MP dual camera system captures sharp photos and videos, while the slim design makes it easy to carry anywhere.</p>, category:"Electronic" },
+  { id: 3, name: "Headphones", price: 2000, image: "https://m.media-amazon.com/images/I/41teN7wkMMS._UF1000,1000_QL80_.jpg", description: <p>Immerse yourself in rich, high‑quality sound with these advanced headphones. Featuring active noise cancellation, 40mm drivers, and Bluetooth 5.2 connectivity, they deliver crystal‑clear audio whether you’re working, traveling, or relaxing. With up to 30 hours of battery life and a comfortable over‑ear design, they’re built for all‑day listening.</p>,category:"Electronic" },
+  { id: 4, name: "AirPod", price: 1000, image: "https://t3.ftcdn.net/jpg/04/08/38/46/360_F_408384606_CocvDPtOfuI8MORS8DpRFMn71TNtWdDZ.jpg", description: <p>Experience wireless freedom with these sleek and lightweight earbuds. Equipped with Bluetooth 5.3, touch controls, and active noise cancellation, they provide seamless pairing and immersive sound. The compact charging case offers up to 24 hours of battery life, while the earbuds themselves last up to 6 hours per charge. Perfect for calls, workouts, and music on the go.</p>, category:"Electronic" },
+  { id: 5, name: "Hoodie ", price: 1000, image: "https://m.media-amazon.com/images/I/71-XB-lKcxL._AC_SY355_.jpg", description: <p>Designed for everyday comfort, it features a soft fleece interior that keeps you warm without feeling heavy. The ribbed cuffs provide a snug fit, while the spacious front pocket adds both practicality and laid‑back style. <br/><strong>Available Sizes:</strong> Small (S), Medium (M), Large (L), Extra‑Large (XL), <br/><strong>Available Colors:</strong> White, Black, Blue, Red, Grey, Orange, Cream, Yellow, Green, Purpule and Pink. <br/><strong>Gender:</strong> Unisex (suitable for both male and female)</p>, category:"Clothing" },
+  { id: 6, name: "T-shirt", price: 700, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-7C4cZsY58pgRHQD19Fxfdqmed-pG6nq4vg&s", description: <p>A versatile everyday essential designed for comfort and style. Made from 100% premium cotton, this T‑shirt is soft, breathable, and durable making it perfect for casual wear or layering. <br/><strong>Available Sizes:</strong> Small (S), Medium (M), Large (L), Extra‑Large (XL), <br/><strong>Available Colors:</strong> White, Black, Blue, Red, Grey, <br/><strong>Gender:</strong> Unisex (suitable for both male and female), <br/><strong>Fit:</strong> Regular fit with round neck and short sleeves.</p>, category:"Clothing" },
+  { id: 7, name: "Trousers", price: 1000, image: "https://img.abercrombie.com/is/image/anf/KIC_155-5479-00911-280_prod1?policy=product-large", description: <p>Smart and versatile trousers designed for both casual and formal wear. Made from a durable cotton‑blend fabric, they offer comfort, breathability, and a polished look. <br/><strong>Available Sizes:</strong> Small (S), Medium (M), Large (L), Extra‑Large (XL). <br/><strong>Available Colors:</strong> Black, Navy Blue and Grey. <br/><strong> Gender:</strong> Unisex (suitable for both male and female)</p>, category:"Clothing"   },
+  { id: 8, name: "Dress", price: 1500, image: "https://canary.contestimg.wish.com/api/webimage/5e9fa7de39682a0043ab7898-large.jpg?cache_buster\u003df0cf41fbca5f4bfde58c837f93fd4d35", description: <p>A stylish and comfortable dress crafted from premium cotton fabric, perfect for casual outings or semi‑formal occasions. Lightweight and breathable, it offers a flattering fit for all body types. <br/><strong>Available Sizes: </strong>Small (S), Medium (M), Large (L), Extra‑Large (XL). <br/><strong>Available colors:</strong> White, Dark Pink, Light Pink, Yellow, Blue, Green and Black.</p>, category:"Clothing" },
+  { id: 9, name: "Perfume", price: 4200, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5hXUpPjCaI4G7yjqWLB9VwugiBofARKvjfQ&s", description: <p>A timeless fragrance crafted to leave a lasting impression. With a blend of floral, citrus, and woody notes, this perfume is perfect for both daily wear and special occasions.  <br/><strong>Available Sizes:</strong> 50ml, 100ml. <br/><strong>Available Variants:</strong> Floral, Citrus, Woody. <br/><strong>Longevity: </strong>Up to 8 hours of lasting fragrance</p>, category:"Cosmetics" },
+  { id: 10, name: "lotion", price: 800, image: "https://5.imimg.com/data5/UC/MI/MY-12676318/third-party-contract-manufacturing-for-herbal-body-lotion-500x500.jpg", description: <p>A nourishing lotion designed to keep your skin soft, smooth, and moisturized all day. Enriched with natural extracts and vitamins, it absorbs quickly without leaving a greasy feel. <br/><strong>Available Sizes:</strong> 200ml, 400ml. <br/><strong>Available Variants:</strong> Aloe Vera, Shea Butter, Lavender. <br/><strong>Gender:</strong> Unisex (suitable for both male and female). <br/><strong>Skin Type:</strong> Suitable for all skin types.</p>, category:"Cosmetics" },
+  { id: 11, name: "Sunscreen", price: 1000, image: "https://assets.medpagetoday.net/media/images/94xxx/94712.jpg?width=0.8", description: <p>A lightweight sunscreen that shields your skin from harmful UV rays while keeping it hydrated. With broad‑spectrum SPF protection, it’s perfect for outdoor activities and daily use. <br/><strong>Available Sizes:</strong> 100ml, 200ml. <br/><strong>SPF Levels:</strong> SPF 8, SPF 15, SPF 20, SPF 30, SPF 50. <br/><strong>Gender:</strong> Unisex (suitable for both male and female). <br/><strong>Skin Type: </strong> Suitable for all skin types.</p>, category:"Cosmetics" },
+  { id: 12, name: "Lip Gloss", price: 500, image: "https://metacnbeauty.com/cdn/shop/files/PrivateLabelNaturalPeptideMoistureLipGloss.png?v=1765807732&width=533", description:<p>Add a touch of glamour to your everyday look with this smooth and glossy lip product. Formulated with moisturizing ingredients, it keeps lips soft while delivering a radiant shine. <br/><strong>Available Shades:</strong> Clear, Pink, Red, Nude, Berry</p>, category:"Cosmetics"},
+  { id: 13, name: "Pencil", price: 200, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMt-FGtiebU0uabyCUE3zBb0lcobmGehZR4x2cJcA9iPKJwTiQJJXNo5Tyr6Q2GWn7w04&usqp=CAU", description: <p>A reliable writing tool designed for precision and comfort. Made with high‑quality graphite, this pencil delivers smooth, consistent lines for writing, sketching, or technical drawing. <br/><strong>Available Sizes (Diameter):</strong> 6 mm, 7 mm, 8 mm. <br/><strong> Lead Hardness Options:</strong> HB, 2B, 4B. Colors: Classic Yellow, Black, Blue </p>, category:"Stationary"},
+  { id: 14, name: "Pen", price: 100, image: "https://image.made-in-china.com/202f0j00JnBoaLPslMbr/Best-Simple-Easy-Ball-Point-Pen-1-0mm-Plastic-Promotional-Pen-with-Custom-Logo-Bulk-Cheap.webp", description: <p>A classic writing tool designed for everyday use. Made with high‑quality ink, this pen produces smooth, consistent lines for writing. <br/><strong>Colors:</strong> Red, Black and Blue</p>, category:"Stationary"},
+  { id: 15, name: "Ruler", price: 900, image: "https://i.pinimg.com/236x/23/5d/90/235d907acad91454fe9fc236b1595244.jpg", description: <p>A complete toolkit designed for students, architects, engineers, and artists. This set includes a T‑square ruler, circle ruler, semi‑circle protractor, and specialized isosceles and equilateral triangle rulers. <br/><strong> Sizes:</strong> Standard 30 cm T‑square, 360° circle protractor, 180° semi‑circle protractor, 45° and 60° triangle rulers</p>, category:"Stationary"},
+  { id: 16, name: "Highlighter", price: 300, image: "https://images-cdn.ubuy.co.in/634f1231c3d0e933890e4ff3-zeyar-highlighter-chisel-tip-marker.jpg", description: <p>Designed for students, professionals, and creatives, it delivers vibrant color without smudging or bleeding through paper. The chisel tip allows for both broad highlighting and precise underlining, making it versatile for textbooks, documents, and planners. <br/><strong>Colors Available: </strong> Yellow, Pink, Orange, Green, Blue, Purple"</p>, category:"Stationary" },
+
+];
+
+
+export default function Home() {
+  const { dispatch } = useCart();
+
+  return (
+    <div>
+      <h1 class="scroll-text">Welcome to ADI Online Mall! Pleases shop anything you want! </h1>
+      <h2>For product discription, click the product name :)</h2>
+      <div className="products">
+        {products.map(p => (
+          <div className="product-card" key={p.id}>
+            <img src={p.image} alt={p.name} />
+            <h3>
+              <Link to={`/product/${p.id}`}>{p.name}</Link>
+            </h3>
+            <p>${p.price}</p>
+            <button onClick={() => dispatch({ type: "ADD", product: p })}>
+              Add to Cart
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export { products };

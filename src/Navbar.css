@@ -1,0 +1,102 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #282c34;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 95%;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+body {
+  margin: 0;
+  padding-top: 70px; /* prevent content hiding behind navbar */
+}
+
+.navbar h2 {
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a.active {
+  color: #ffcc00; /* highlight active page */
+}
+
+/* ✅ Products label styling */
+.dropdown-label {
+  cursor: pointer;
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.dropdown-label:hover {
+  color: #ffcc00; /* hover color */
+}
+
+/* ✅ Keep Products highlighted when inside a products page */
+.dropdown-label.active {
+  color: #ffcc00;
+}
+
+.bounce-text {
+  display: inline-block;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-20px); }
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background: #fff;
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  min-width: 150px;
+  z-index: 1000;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block; /* show menu on hover */
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.3rem 0;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown-menu a:hover {
+  background: #f0f0f0;
+  color: #ffcc00;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* space between logo and text */
+}
+
+.logo img {
+  height: 40px;   /* adjust size */
+  width:auto;    /* keep proportions */
+}
