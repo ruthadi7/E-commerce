@@ -22,7 +22,6 @@ const products = [
 
 ];
 
-
 export default function Home() {
   const { dispatch } = useCart();
 
